@@ -3,73 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Độ Nhạy Premium OB53</title>
+<title>QUOCBAO V2 PRO MAX</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: black;
-    color: white;
-    overflow-x: hidden;
+body{
+    margin:0;
+    font-family:Arial;
+    background:black;
+    color:white;
+    overflow:hidden;
 }
 
 /* nền sao */
-body::before {
-    content: "";
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(white 1px, transparent 1px);
-    background-size: 30px 30px;
-    opacity: 0.2;
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(white 1px,transparent 1px);
+    background-size:30px 30px;
+    opacity:0.2;
 }
 
-.box {
-    max-width: 400px;
-    margin: 40px auto;
-    padding: 20px;
-    border-radius: 20px;
-    background: #111;
-    box-shadow: 0 0 20px #00ff88;
+.box{
+    max-width:400px;
+    margin:30px auto;
+    padding:20px;
+    background:#111;
+    border-radius:20px;
+    box-shadow:0 0 25px #00ff88;
 }
 
-.title {
-    text-align: center;
-    font-size: 26px;
-    color: #00ffff;
-    text-shadow: 0 0 10px #00ffff;
+.title{
+    text-align:center;
+    font-size:24px;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff;
 }
 
-input {
-    width: 100%;
-    padding: 12px;
-    border-radius: 10px;
-    border: none;
-    margin: 15px 0;
+input,button{
+    width:100%;
+    padding:12px;
+    margin:6px 0;
+    border:none;
+    border-radius:10px;
 }
 
-button {
-    width: 100%;
-    padding: 12px;
-    margin: 6px 0;
-    border: none;
-    border-radius: 12px;
-    color: white;
-    font-weight: bold;
-    background: linear-gradient(90deg, #0033ff, #00ccff);
+button{
+    background:linear-gradient(90deg,#0033ff,#00ccff);
+    color:white;
+    font-weight:bold;
 }
 
-.slider-box {
-    margin: 15px 0;
+#loading{
+    text-align:center;
+    margin:10px;
+    display:none;
+    color:#00ffcc;
 }
 
-label {
-    font-size: 14px;
-}
-
-input[type=range] {
-    width: 100%;
+.slider-box{
+    margin:10px 0;
 }
 </style>
 </head>
@@ -77,44 +71,58 @@ input[type=range] {
 <body>
 
 <div class="box">
-    <div class="title">ĐỘ NHẠY PREMIUM</div>
 
-    <input id="device" placeholder="Nhập máy (VD: iPhone 11, iPhone 15...)">
+<div class="title">QUOCBAO V2 PRO MAX</div>
 
-    <button onclick="ai()">🚀 PHÂN TÍCH AI</button>
-    <button onclick="save()">💾 LƯU</button>
-    <button onclick="load()">📂 LOAD</button>
+<input id="key" placeholder="Nhập KEY để mở khóa">
+<button onclick="checkKey()">🔑 Kích Hoạt</button>
 
-    <div class="slider-box">
-        <label>GENERAL: <span id="gVal">100</span></label>
-        <input type="range" id="general" min="0" max="200" value="100" oninput="update()">
-    </div>
+<div id="main" style="display:none;">
 
-    <div class="slider-box">
-        <label>RED DOT: <span id="rVal">100</span></label>
-        <input type="range" id="red" min="0" max="200" value="100" oninput="update()">
-    </div>
+<input id="device" placeholder="VD: iPhone 11, iPhone 15 Pro Max">
 
-    <div class="slider-box">
-        <label>2X: <span id="x2Val">100</span></label>
-        <input type="range" id="x2" min="0" max="200" value="100" oninput="update()">
-    </div>
+<button onclick="ai()">🚀 PHÂN TÍCH AI</button>
+<button onclick="saveFile()">💾 LƯU FILE</button>
+<button onclick="reloadPage()">🔄 LOAD</button>
 
-    <div class="slider-box">
-        <label>4X: <span id="x4Val">100</span></label>
-        <input type="range" id="x4" min="0" max="200" value="100" oninput="update()">
-    </div>
+<div id="loading">Đang phân tích AI... 0%</div>
 
-    <div class="slider-box">
-        <label>AWM: <span id="awmVal">100</span></label>
-        <input type="range" id="awm" min="0" max="200" value="100" oninput="update()">
-    </div>
+<div class="slider-box">GENERAL: <span id="gVal">0</span>
+<input type="range" id="general" max="200" oninput="update()"></div>
 
-    <p id="dpi">DPI: 0</p>
-    <p id="opt">Tối ưu: 0%</p>
+<div class="slider-box">RED DOT: <span id="rVal">0</span>
+<input type="range" id="red" max="200" oninput="update()"></div>
+
+<div class="slider-box">2X: <span id="x2Val">0</span>
+<input type="range" id="x2" max="200" oninput="update()"></div>
+
+<div class="slider-box">4X: <span id="x4Val">0</span>
+<input type="range" id="x4" max="200" oninput="update()"></div>
+
+<div class="slider-box">AWM: <span id="awmVal">0</span>
+<input type="range" id="awm" max="200" oninput="update()"></div>
+
+<p id="dpi">DPI: 0</p>
+<p id="fire">Nút bắn: 0%</p>
+<p id="detail">AI: Chưa phân tích</p>
+
+</div>
 </div>
 
 <script>
+
+// KEY đơn giản
+function checkKey(){
+    let key = document.getElementById("key").value;
+    if(key === "QUOCBAO-V2"){
+        main.style.display = "block";
+        alert("Kích hoạt thành công!");
+    } else {
+        alert("Sai KEY!");
+    }
+}
+
+// update UI
 function update(){
     gVal.innerText = general.value;
     rVal.innerText = red.value;
@@ -125,53 +133,81 @@ function update(){
     let dpiCalc = Math.floor((+general.value + +red.value + +x2.value)/3 * 4);
     dpi.innerText = "DPI: " + dpiCalc;
 
-    let opt = Math.floor((dpiCalc / 800) * 100);
-    opt.innerText = "Tối ưu: " + opt + "%";
+    let fireBtn = Math.floor(dpiCalc/10);
+    fire.innerText = "Nút bắn: " + fireBtn + "%";
 }
 
+// AI loading
 function ai(){
-    let device = document.getElementById("device").value.toLowerCase();
+    let percent = 0;
+    loading.style.display="block";
 
-    if(device.includes("iphone")){
-        general.value = 150;
-        red.value = 140;
-        x2.value = 130;
-        x4.value = 120;
-        awm.value = 110;
-    } else {
-        general.value = 120;
-        red.value = 110;
-        x2.value = 100;
-        x4.value = 90;
-        awm.value = 80;
+    let interval = setInterval(()=>{
+        percent++;
+        loading.innerText = "Đang phân tích AI... " + percent + "%";
+
+        if(percent >= 100){
+            clearInterval(interval);
+            applyAI();
+        }
+    },20);
+}
+
+// AI logic
+function applyAI(){
+    let d = device.value.toLowerCase();
+
+    let g=120,r=110,x2v=100,x4v=90,awmv=80;
+
+    if(d.includes("iphone")){
+        if(d.includes("15")){ g=165;r=155;x2v=145;x4v=135;awmv=125; }
+        else if(d.includes("14")){ g=160;r=150;x2v=140;x4v=130;awmv=120; }
+        else if(d.includes("13")){ g=150;r=140;x2v=130;x4v=120;awmv=110; }
+        else{ g=140;r=130;x2v=120;x4v=110;awmv=100; }
+    } else if(d.includes("samsung")){
+        g=130;r=120;x2v=110;x4v=100;awmv=90;
     }
 
+    general.value=g;
+    red.value=r;
+    x2.value=x2v;
+    x4.value=x4v;
+    awm.value=awmv;
+
     update();
+
+    detail.innerText =
+    "AI PRO MAX: Máy " + device.value +
+    " → tối ưu kéo tâm mượt, headshot cao, giảm rung.";
+
+    loading.style.display="none";
 }
 
-function save(){
-    localStorage.setItem("sens", JSON.stringify({
-        g: general.value,
-        r: red.value,
+// save file
+function saveFile(){
+    let data = {
+        device: device.value,
+        general: general.value,
+        red: red.value,
         x2: x2.value,
         x4: x4.value,
-        awm: awm.value
-    }));
-    alert("Đã lưu!");
+        awm: awm.value,
+        dpi: dpi.innerText,
+        fire: fire.innerText
+    };
+
+    let blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "QUOCBAO_V2.json";
+    a.click();
 }
 
-function load(){
-    let data = JSON.parse(localStorage.getItem("sens"));
-    if(!data) return;
-
-    general.value = data.g;
-    red.value = data.r;
-    x2.value = data.x2;
-    x4.value = data.x4;
-    awm.value = data.awm;
-
-    update();
+// reload
+function reloadPage(){
+    location.reload();
 }
+
 </script>
 
 </body>
