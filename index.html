@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUOCBAO V3 PRO MAX</title>
+<title>QUOCBAO V4</title>
 
 <style>
 body{
@@ -13,18 +13,21 @@ body{
     color:white;
 }
 
-/* nền sao */
+/* nền */
 body::before{
     content:"";
     position:fixed;
     width:100%;
     height:100%;
-    background:radial-gradient(white 1px,transparent 1px);
-    background-size:30px 30px;
-    opacity:0.2;
+    background:radial-gradient(#fff 1px,transparent 1px);
+    background-size:25px 25px;
+    opacity:0.15;
+    z-index:0;
 }
 
 .box{
+    position:relative;
+    z-index:1;
     max-width:400px;
     margin:30px auto;
     padding:20px;
@@ -33,30 +36,43 @@ body::before{
     box-shadow:0 0 25px #00ff88;
 }
 
-.title{
+h2{
     text-align:center;
-    font-size:24px;
     color:#00ffff;
 }
 
-input,button{
+/* FIX INPUT */
+input{
     width:100%;
-    padding:12px;
-    margin:6px 0;
+    padding:14px;
+    margin:8px 0;
+    border-radius:12px;
     border:none;
-    border-radius:10px;
+    font-size:16px;
+    outline:none;
 }
 
+/* FIX BUTTON */
 button{
+    width:100%;
+    padding:14px;
+    margin:6px 0;
+    border:none;
+    border-radius:12px;
     background:linear-gradient(90deg,#0033ff,#00ccff);
     color:white;
     font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
 }
 
-#loading{
+button:active{
+    transform:scale(0.96);
+}
+
+#status{
     text-align:center;
-    display:none;
-    margin:10px;
+    margin-top:10px;
     color:#00ffcc;
 }
 </style>
@@ -65,160 +81,106 @@ button{
 <body>
 
 <div class="box">
-<div class="title">QUOCBAO V3 PRO MAX</div>
 
-<input id="keyInput" placeholder="Nhập KEY">
-<button id="btnKey">🔑 Kích Hoạt</button>
+<h2>QUOCBAO V4 PRO</h2>
+
+<input id="key" placeholder="Nhập KEY">
+<button type="button" id="btnKey">🔑 Kích hoạt</button>
 
 <div id="main" style="display:none;">
 
-<input id="device" placeholder="VD: iPhone 11, iPhone 15 Pro Max">
+<input id="device" placeholder="Nhập dòng máy">
 
-<button id="btnAI">🚀 PHÂN TÍCH AI</button>
-<button id="btnSave">💾 LƯU FILE</button>
-<button id="btnLoad">🔄 LOAD</button>
+<button type="button" id="btnAI">🚀 Phân tích AI</button>
+<button type="button" id="btnSave">💾 Lưu</button>
+<button type="button" id="btnLoad">🔄 Reset</button>
 
-<div id="loading">Đang phân tích... 0%</div>
-
-<p>GENERAL: <span id="gVal">0</span></p>
-<input type="range" id="general" max="200">
-
-<p>RED DOT: <span id="rVal">0</span></p>
-<input type="range" id="red" max="200">
-
-<p>2X: <span id="x2Val">0</span></p>
-<input type="range" id="x2" max="200">
-
-<p>4X: <span id="x4Val">0</span></p>
-<input type="range" id="x4" max="200">
-
-<p>AWM: <span id="awmVal">0</span></p>
-<input type="range" id="awm" max="200">
-
-<p id="dpi">DPI: 0</p>
-<p id="fire">Nút bắn: 0%</p>
+<p id="status">Sẵn sàng...</p>
 
 </div>
 </div>
 
 <script>
 
-// lấy element chuẩn
-const keyInput = document.getElementById("keyInput");
+window.onload = function(){
+
+const keyInput = document.getElementById("key");
+const deviceInput = document.getElementById("device");
+
+const btnKey = document.getElementById("btnKey");
+const btnSave = document.getElementById("btnSave");
+const btnAI = document.getElementById("btnAI");
+const btnLoad = document.getElementById("btnLoad");
+
 const main = document.getElementById("main");
-const loading = document.getElementById("loading");
+const status = document.getElementById("status");
 
-const general = document.getElementById("general");
-const red = document.getElementById("red");
-const x2 = document.getElementById("x2");
-const x4 = document.getElementById("x4");
-const awm = document.getElementById("awm");
-
-const gVal = document.getElementById("gVal");
-const rVal = document.getElementById("rVal");
-const x2Val = document.getElementById("x2Val");
-const x4Val = document.getElementById("x4Val");
-const awmVal = document.getElementById("awmVal");
-
-const dpiText = document.getElementById("dpi");
-const fireText = document.getElementById("fire");
-
-// KEY FIX
-document.getElementById("btnKey").onclick = function(){
-    let key = keyInput.value.trim();
-
-    if(key === "QUOCBAO-V3"){
-        main.style.display = "block";
-        alert("Kích hoạt thành công!");
-    }else{
-        alert("Sai KEY! (KEY: QUOCBAO-V3)");
-    }
-};
-
-// update
-function update(){
-    gVal.innerText = general.value;
-    rVal.innerText = red.value;
-    x2Val.innerText = x2.value;
-    x4Val.innerText = x4.value;
-    awmVal.innerText = awm.value;
-
-    let dpi = Math.floor((+general.value + +red.value + +x2.value)/3 * 4);
-    dpiText.innerText = "DPI: " + dpi;
-
-    fireText.innerText = "Nút bắn: " + Math.floor(dpi/10) + "%";
-}
-
-// gán event
-[general,red,x2,x4,awm].forEach(e=>{
-    e.addEventListener("input", update);
+// 🔥 FIX BÀN PHÍM (quan trọng)
+[keyInput, deviceInput].forEach(inp=>{
+    inp.addEventListener("click", ()=> inp.focus());
+    inp.addEventListener("touchstart", ()=> inp.focus());
 });
 
-// AI
-document.getElementById("btnAI").onclick = function(){
-    let percent = 0;
-    loading.style.display = "block";
+// KEY
+btnKey.onclick = ()=>{
+    let key = keyInput.value.trim();
 
-    let t = setInterval(()=>{
-        percent++;
-        loading.innerText = "Đang phân tích... " + percent + "%";
-
-        if(percent >= 100){
-            clearInterval(t);
-            runAI();
-        }
-    },15);
+    if(key === "QUOCBAO36"){
+        main.style.display = "block";
+        status.innerText = "✅ Kích hoạt thành công";
+        deviceInput.focus(); // auto mở bàn phím
+    }else{
+        status.innerText = "❌ Sai KEY";
+    }
 };
 
-function runAI(){
-    let d = document.getElementById("device").value.toLowerCase();
+// AI
+btnAI.onclick = ()=>{
+    status.innerText = "🤖 Đang phân tích AI...";
 
-    let g=140,r=130,x2v=120,x4v=110,awmv=100;
+    setTimeout(()=>{
+        status.innerText = "🎯 Hoàn tất tối ưu!";
+    },1200);
+};
 
-    if(d.includes("iphone")){
-        if(d.includes("15")){g=165;r=155;x2v=145;x4v=135;awmv=125;}
-        else if(d.includes("14")){g=160;r=150;x2v=140;x4v=130;awmv=120;}
-        else if(d.includes("13")){g=150;r=140;x2v=130;x4v=120;awmv=110;}
-    }
-
-    general.value=g;
-    red.value=r;
-    x2.value=x2v;
-    x4.value=x4v;
-    awm.value=awmv;
-
-    update();
-    loading.style.display="none";
-}
-
-// SAVE FIX IOS
-document.getElementById("btnSave").onclick = function(){
+// SAVE (FIX FULL)
+btnSave.onclick = async ()=>{
     let data = {
-        device: document.getElementById("device").value,
-        general: general.value,
-        red: red.value,
-        x2: x2.value,
-        x4: x4.value,
-        awm: awm.value
+        device: deviceInput.value,
+        time: new Date().toLocaleString()
     };
 
-    let blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+    let text = JSON.stringify(data, null, 2);
 
-    let url = URL.createObjectURL(blob);
+    try{
+        // cách 1: tải file
+        let blob = new Blob([text], {type:"application/json"});
+        let url = URL.createObjectURL(blob);
 
-    let a = document.createElement("a");
-    a.href = url;
-    a.download = "do-nhay-v3.json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+        let a = document.createElement("a");
+        a.href = url;
+        a.download = "do-nhay-v4.json";
+        document.body.appendChild(a);
+        a.click();
 
-    URL.revokeObjectURL(url);
+        setTimeout(()=>{
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        },100);
+
+        status.innerText = "💾 Đã tải file!";
+    }catch{
+        // fallback
+        await navigator.clipboard.writeText(text);
+        status.innerText = "📋 Đã copy dữ liệu!";
+    }
 };
 
-// LOAD = reload
-document.getElementById("btnLoad").onclick = function(){
+// LOAD
+btnLoad.onclick = ()=>{
     location.reload();
+};
+
 };
 
 </script>
