@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Độ Nhạy Premium OB53</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* nền sao */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.2;
+}
+
+.box {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: #111;
+    box-shadow: 0 0 20px #00ff88;
+}
+
+.title {
+    text-align: center;
+    font-size: 26px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin: 15px 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(90deg, #0033ff, #00ccff);
+}
+
+.slider-box {
+    margin: 15px 0;
+}
+
+label {
+    font-size: 14px;
+}
+
+input[type=range] {
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="title">ĐỘ NHẠY PREMIUM</div>
+
+    <input id="device" placeholder="Nhập máy (VD: iPhone 11, iPhone 15...)">
+
+    <button onclick="ai()">🚀 PHÂN TÍCH AI</button>
+    <button onclick="save()">💾 LƯU</button>
+    <button onclick="load()">📂 LOAD</button>
+
+    <div class="slider-box">
+        <label>GENERAL: <span id="gVal">100</span></label>
+        <input type="range" id="general" min="0" max="200" value="100" oninput="update()">
+    </div>
+
+    <div class="slider-box">
+        <label>RED DOT: <span id="rVal">100</span></label>
+        <input type="range" id="red" min="0" max="200" value="100" oninput="update()">
+    </div>
+
+    <div class="slider-box">
+        <label>2X: <span id="x2Val">100</span></label>
+        <input type="range" id="x2" min="0" max="200" value="100" oninput="update()">
+    </div>
+
+    <div class="slider-box">
+        <label>4X: <span id="x4Val">100</span></label>
+        <input type="range" id="x4" min="0" max="200" value="100" oninput="update()">
+    </div>
+
+    <div class="slider-box">
+        <label>AWM: <span id="awmVal">100</span></label>
+        <input type="range" id="awm" min="0" max="200" value="100" oninput="update()">
+    </div>
+
+    <p id="dpi">DPI: 0</p>
+    <p id="opt">Tối ưu: 0%</p>
+</div>
+
+<script>
+function update(){
+    gVal.innerText = general.value;
+    rVal.innerText = red.value;
+    x2Val.innerText = x2.value;
+    x4Val.innerText = x4.value;
+    awmVal.innerText = awm.value;
+
+    let dpiCalc = Math.floor((+general.value + +red.value + +x2.value)/3 * 4);
+    dpi.innerText = "DPI: " + dpiCalc;
+
+    let opt = Math.floor((dpiCalc / 800) * 100);
+    opt.innerText = "Tối ưu: " + opt + "%";
+}
+
+function ai(){
+    let device = document.getElementById("device").value.toLowerCase();
+
+    if(device.includes("iphone")){
+        general.value = 150;
+        red.value = 140;
+        x2.value = 130;
+        x4.value = 120;
+        awm.value = 110;
+    } else {
+        general.value = 120;
+        red.value = 110;
+        x2.value = 100;
+        x4.value = 90;
+        awm.value = 80;
+    }
+
+    update();
+}
+
+function save(){
+    localStorage.setItem("sens", JSON.stringify({
+        g: general.value,
+        r: red.value,
+        x2: x2.value,
+        x4: x4.value,
+        awm: awm.value
+    }));
+    alert("Đã lưu!");
+}
+
+function load(){
+    let data = JSON.parse(localStorage.getItem("sens"));
+    if(!data) return;
+
+    general.value = data.g;
+    red.value = data.r;
+    x2.value = data.x2;
+    x4.value = data.x4;
+    awm.value = data.awm;
+
+    update();
+}
+</script>
+
+</body>
+</html>
