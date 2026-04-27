@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUOCBAO V2 PRO MAX</title>
+<title>QUOCBAO V3 PRO MAX</title>
 
 <style>
 body{
@@ -11,7 +11,6 @@ body{
     font-family:Arial;
     background:black;
     color:white;
-    overflow:hidden;
 }
 
 /* nền sao */
@@ -38,7 +37,6 @@ body::before{
     text-align:center;
     font-size:24px;
     color:#00ffff;
-    text-shadow:0 0 15px #00ffff;
 }
 
 input,button{
@@ -57,13 +55,9 @@ button{
 
 #loading{
     text-align:center;
-    margin:10px;
     display:none;
+    margin:10px;
     color:#00ffcc;
-}
-
-.slider-box{
-    margin:10px 0;
 }
 </style>
 </head>
@@ -71,58 +65,77 @@ button{
 <body>
 
 <div class="box">
+<div class="title">QUOCBAO V3 PRO MAX</div>
 
-<div class="title">QUOCBAO V2 PRO MAX</div>
-
-<input id="key" placeholder="Nhập KEY để mở khóa">
-<button onclick="checkKey()">🔑 Kích Hoạt</button>
+<input id="keyInput" placeholder="Nhập KEY">
+<button id="btnKey">🔑 Kích Hoạt</button>
 
 <div id="main" style="display:none;">
 
 <input id="device" placeholder="VD: iPhone 11, iPhone 15 Pro Max">
 
-<button onclick="ai()">🚀 PHÂN TÍCH AI</button>
-<button onclick="saveFile()">💾 LƯU FILE</button>
-<button onclick="reloadPage()">🔄 LOAD</button>
+<button id="btnAI">🚀 PHÂN TÍCH AI</button>
+<button id="btnSave">💾 LƯU FILE</button>
+<button id="btnLoad">🔄 LOAD</button>
 
-<div id="loading">Đang phân tích AI... 0%</div>
+<div id="loading">Đang phân tích... 0%</div>
 
-<div class="slider-box">GENERAL: <span id="gVal">0</span>
-<input type="range" id="general" max="200" oninput="update()"></div>
+<p>GENERAL: <span id="gVal">0</span></p>
+<input type="range" id="general" max="200">
 
-<div class="slider-box">RED DOT: <span id="rVal">0</span>
-<input type="range" id="red" max="200" oninput="update()"></div>
+<p>RED DOT: <span id="rVal">0</span></p>
+<input type="range" id="red" max="200">
 
-<div class="slider-box">2X: <span id="x2Val">0</span>
-<input type="range" id="x2" max="200" oninput="update()"></div>
+<p>2X: <span id="x2Val">0</span></p>
+<input type="range" id="x2" max="200">
 
-<div class="slider-box">4X: <span id="x4Val">0</span>
-<input type="range" id="x4" max="200" oninput="update()"></div>
+<p>4X: <span id="x4Val">0</span></p>
+<input type="range" id="x4" max="200">
 
-<div class="slider-box">AWM: <span id="awmVal">0</span>
-<input type="range" id="awm" max="200" oninput="update()"></div>
+<p>AWM: <span id="awmVal">0</span></p>
+<input type="range" id="awm" max="200">
 
 <p id="dpi">DPI: 0</p>
 <p id="fire">Nút bắn: 0%</p>
-<p id="detail">AI: Chưa phân tích</p>
 
 </div>
 </div>
 
 <script>
 
-// KEY đơn giản
-function checkKey(){
-    let key = document.getElementById("key").value;
-    if(key === "QUOCBAO-V2"){
+// lấy element chuẩn
+const keyInput = document.getElementById("keyInput");
+const main = document.getElementById("main");
+const loading = document.getElementById("loading");
+
+const general = document.getElementById("general");
+const red = document.getElementById("red");
+const x2 = document.getElementById("x2");
+const x4 = document.getElementById("x4");
+const awm = document.getElementById("awm");
+
+const gVal = document.getElementById("gVal");
+const rVal = document.getElementById("rVal");
+const x2Val = document.getElementById("x2Val");
+const x4Val = document.getElementById("x4Val");
+const awmVal = document.getElementById("awmVal");
+
+const dpiText = document.getElementById("dpi");
+const fireText = document.getElementById("fire");
+
+// KEY FIX
+document.getElementById("btnKey").onclick = function(){
+    let key = keyInput.value.trim();
+
+    if(key === "QUOCBAO-V3"){
         main.style.display = "block";
         alert("Kích hoạt thành công!");
-    } else {
-        alert("Sai KEY!");
+    }else{
+        alert("Sai KEY! (KEY: QUOCBAO-V3)");
     }
-}
+};
 
-// update UI
+// update
 function update(){
     gVal.innerText = general.value;
     rVal.innerText = red.value;
@@ -130,42 +143,42 @@ function update(){
     x4Val.innerText = x4.value;
     awmVal.innerText = awm.value;
 
-    let dpiCalc = Math.floor((+general.value + +red.value + +x2.value)/3 * 4);
-    dpi.innerText = "DPI: " + dpiCalc;
+    let dpi = Math.floor((+general.value + +red.value + +x2.value)/3 * 4);
+    dpiText.innerText = "DPI: " + dpi;
 
-    let fireBtn = Math.floor(dpiCalc/10);
-    fire.innerText = "Nút bắn: " + fireBtn + "%";
+    fireText.innerText = "Nút bắn: " + Math.floor(dpi/10) + "%";
 }
 
-// AI loading
-function ai(){
-    let percent = 0;
-    loading.style.display="block";
+// gán event
+[general,red,x2,x4,awm].forEach(e=>{
+    e.addEventListener("input", update);
+});
 
-    let interval = setInterval(()=>{
+// AI
+document.getElementById("btnAI").onclick = function(){
+    let percent = 0;
+    loading.style.display = "block";
+
+    let t = setInterval(()=>{
         percent++;
-        loading.innerText = "Đang phân tích AI... " + percent + "%";
+        loading.innerText = "Đang phân tích... " + percent + "%";
 
         if(percent >= 100){
-            clearInterval(interval);
-            applyAI();
+            clearInterval(t);
+            runAI();
         }
-    },20);
-}
+    },15);
+};
 
-// AI logic
-function applyAI(){
-    let d = device.value.toLowerCase();
+function runAI(){
+    let d = document.getElementById("device").value.toLowerCase();
 
-    let g=120,r=110,x2v=100,x4v=90,awmv=80;
+    let g=140,r=130,x2v=120,x4v=110,awmv=100;
 
     if(d.includes("iphone")){
-        if(d.includes("15")){ g=165;r=155;x2v=145;x4v=135;awmv=125; }
-        else if(d.includes("14")){ g=160;r=150;x2v=140;x4v=130;awmv=120; }
-        else if(d.includes("13")){ g=150;r=140;x2v=130;x4v=120;awmv=110; }
-        else{ g=140;r=130;x2v=120;x4v=110;awmv=100; }
-    } else if(d.includes("samsung")){
-        g=130;r=120;x2v=110;x4v=100;awmv=90;
+        if(d.includes("15")){g=165;r=155;x2v=145;x4v=135;awmv=125;}
+        else if(d.includes("14")){g=160;r=150;x2v=140;x4v=130;awmv=120;}
+        else if(d.includes("13")){g=150;r=140;x2v=130;x4v=120;awmv=110;}
     }
 
     general.value=g;
@@ -175,38 +188,38 @@ function applyAI(){
     awm.value=awmv;
 
     update();
-
-    detail.innerText =
-    "AI PRO MAX: Máy " + device.value +
-    " → tối ưu kéo tâm mượt, headshot cao, giảm rung.";
-
     loading.style.display="none";
 }
 
-// save file
-function saveFile(){
+// SAVE FIX IOS
+document.getElementById("btnSave").onclick = function(){
     let data = {
-        device: device.value,
+        device: document.getElementById("device").value,
         general: general.value,
         red: red.value,
         x2: x2.value,
         x4: x4.value,
-        awm: awm.value,
-        dpi: dpi.innerText,
-        fire: fire.innerText
+        awm: awm.value
     };
 
-    let blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-    let a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "QUOCBAO_V2.json";
-    a.click();
-}
+    let blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
 
-// reload
-function reloadPage(){
+    let url = URL.createObjectURL(blob);
+
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "do-nhay-v3.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    URL.revokeObjectURL(url);
+};
+
+// LOAD = reload
+document.getElementById("btnLoad").onclick = function(){
     location.reload();
-}
+};
 
 </script>
 
