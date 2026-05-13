@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="obito" data-tier="MADE BY ZWIXTEAM">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>OBITO APP — Dual Mangekyo | Login Required</title>
+  <!-- ============================================================
+       OBITO APP OPTIMIZE — DUAL THEME (OBITO RED / MADARA PURPLE)
+       FULL 400 KEYS OFFLINE + 10 FREE 1‑DAY KEYS + AIM LAB SUPPORT
+       + ADMIN PANEL (KEY MANAGER) + MINI TERMINAL + FPS CANVAS
+       * GIỮ NGUYÊN LOGIC CŨ - THÊM MỚI ĐẦY ĐỦ *
+       * ADMIN CÓ TOÀN QUYỀN TẤT CẢ CHỨC NĂNG *
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── BIẾN MÀU TOÀN CỤC ── */
+    :root {
+      --accent: #ff1a1a;
+      --accent2: #cc0000;
+      --accent3: rgba(255,0,0,0.15);
+      --dark-accent: #8b0000;
+      --bg: #0a0000;
+      --bg2: #0d0000;
+      --bg3: #110000;
+      --bg4: #1a0000;
+      --card: #130000;
+      --card2: #180000;
+      --border: rgba(255,0,0,0.15);
+      --border2: rgba(255,0,0,0.3);
+      --text: #ffe0e0;
+      --text2: #ffaaaa;
+      --text3: #aa5555;
+      --green: #ff1a1a;
+      --yellow: #ff6600;
+      --red: #ff0000;
+      --font-main: 'Orbitron', monospace;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-mono: 'Share Tech Mono', monospace;
+      --nav-h: 66px;
+      --top-h: 54px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --glow-c: 0 0 10px #ff0000, 0 0 30px rgba(255,0,0,0.5);
+      --glow-c-strong: 0 0 16px #ff4444, 0 0 45px rgba(255,50,50,0.7);
+      --splash-gradient: radial-gradient(ellipse 140% 110% at 50% 0%, #2a0000 0%, #0a0000 65%);
+      --splash-bg-1: rgba(255,0,0,0.08);
+      --splash-bg-2: rgba(255,0,0,0.05);
+      --grid-color: rgba(255,0,0,0.03);
+      --hero-gradient: rgba(255,0,0,0.05);
+      --hero-gradient2: rgba(139,0,0,0.05);
+      --boost-shadow: 0 0 22px rgba(255,0,0,0.5), 0 0 44px rgba(255,0,0,0.2);
+      --boost-shadow-active: 0 0 35px rgba(255,0,0,0.8);
+    }
+
+    [data-theme="madara"] {
+      --accent: #b44dff;
+      --accent2: #8b1eff;
+      --accent3: rgba(160,60,255,0.18);
+      --dark-accent: #5c0a99;
+      --bg: #06000a;
+      --bg2: #0a0010;
+      --bg3: #0d0018;
+      --bg4: #120020;
+      --card: #0b0014;
+      --card2: #0f001c;
+      --border: rgba(160,70,255,0.2);
+      --border2: rgba(160,70,255,0.4);
+      --text: #e8d5ff;
+      --text2: #c9a0ff;
+      --text3: #8b5fbf;
+      --green: #b44dff;
+      --yellow: #d478ff;
+      --red: #a030e0;
+      --glow-c: 0 0 10px #b44dff, 0 0 30px rgba(160,60,255,0.5);
+      --glow-c-strong: 0 0 16px #c060ff, 0 0 45px rgba(170,50,255,0.7);
+      --splash-gradient: radial-gradient(ellipse 140% 110% at 50% 0%, #1a0030 0%, #06000a 65%);
+      --splash-bg-1: rgba(160,50,255,0.1);
+      --splash-bg-2: rgba(140,30,240,0.07);
+      --grid-color: rgba(160,50,255,0.03);
+      --hero-gradient: rgba(160,50,255,0.06);
+      --hero-gradient2: rgba(90,10,160,0.06);
+      --boost-shadow: 0 0 22px rgba(170,60,255,0.5), 0 0 44px rgba(160,40,255,0.2);
+      --boost-shadow-active: 0 0 35px rgba(180,70,255,0.8);
+    }
+
+    /* ── RESET & BASE ── */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,0,0,0.03) 2px, rgba(255,0,0,0.03) 4px);
+    }
+
+    [data-theme="madara"] body::after {
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(160,60,255,0.03) 2px, rgba(160,60,255,0.03) 4px);
+    }
+
+    /* ── SPLASH SCREEN ── */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--splash-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.6s;
+    }
+
+    .splash-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 25% 50%, var(--splash-bg-1) 0%, transparent 65%),
+                  radial-gradient(ellipse 60% 40% at 75% 50%, var(--splash-bg-2) 0%, transparent 65%);
+    }
+
+    .splash-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridDrift 6s ease-in-out infinite;
+    }
+
+    .splash-grid::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(to bottom, transparent, var(--bg));
+    }
+
+    @keyframes gridDrift {
+      0%, 100% { opacity: 0.4; transform: translateY(0); }
+      50% { opacity: 0.9; transform: translateY(-8px); }
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── SHARINGAN / MANGEKYO ── */
+    .sharingan-container {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 30px rgba(255,0,0,0.8));
+      animation: float-eye 3s ease-in-out infinite;
+    }
+
+    [data-theme="madara"] .sharingan-container {
+      filter: drop-shadow(0 0 35px rgba(160,50,255,0.9));
+    }
+
+    @keyframes float-eye {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .eye-outer {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,0,0,0.5);
+      box-shadow: 0 0 40px rgba(255,0,0,0.4);
+      animation: spin-outer 15s linear infinite;
+    }
+
+    [data-theme="madara"] .eye-outer {
+      border: 2.5px solid rgba(170,70,255,0.6);
+      box-shadow: 0 0 45px rgba(160,50,255,0.5);
+    }
+
+    @keyframes spin-outer {
+      to { transform: rotate(360deg); }
+    }
+
+    .eye-middle {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid #ff0000;
+      animation: spin-mid 10s linear infinite reverse;
+    }
+
+    [data-theme="madara"] .eye-middle {
+      border: 2px solid #a040ff;
+    }
+
+    @keyframes spin-mid {
+      to { transform: rotate(-360deg); }
+    }
+
+    .eye-pupil {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #000 30%, #1a0000 70%);
+      border: 2px solid #ff0000;
+      box-shadow: inset 0 0 20px rgba(255,0,0,0.6);
+    }
+
+    [data-theme="madara"] .eye-pupil {
+      background: radial-gradient(circle, #0a0018 30%, #1a0030 70%);
+      border: 2px solid #b44dff;
+      box-shadow: inset 0 0 20px rgba(160,50,255,0.8);
+    }
+
+    .tomoe {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #ff0000;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ff0000;
+    }
+
+    .tomoe::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 12px;
+      background: #ff0000;
+      border-radius: 0 4px 4px 0;
+      top: -2px;
+      left: 6px;
+    }
+
+    .tomoe-1 { transform: rotate(0deg) translate(45px); }
+    .tomoe-2 { transform: rotate(120deg) translate(45px); }
+    .tomoe-3 { transform: rotate(240deg) translate(45px); }
+
+    .mk-spiral {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(170,60,255,0.7) 40deg, transparent 80deg,
+        transparent 120deg, rgba(170,60,255,0.7) 160deg, transparent 200deg, transparent 240deg,
+        rgba(170,60,255,0.7) 280deg, transparent 320deg, transparent 360deg);
+      animation: spin-spiral 8s linear infinite;
+      mask: radial-gradient(circle 55px at center, transparent 30%, #000 70%);
+      -webkit-mask: radial-gradient(circle 55px at center, transparent 30%, #000 70%);
+      display: none;
+    }
+
+    [data-theme="madara"] .mk-spiral { display: block; }
+    [data-theme="madara"] .tomoe { display: none; }
+
+    @keyframes spin-spiral {
+      to { transform: rotate(360deg); }
+    }
+
+    .splash-title {
+      font-family: var(--font-main);
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #ff0000 0%, #ff6666 50%, #ff0000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titlePulse 2s ease-in-out infinite;
+    }
+
+    [data-theme="madara"] .splash-title {
+      background: linear-gradient(135deg, #b44dff 0%, #d490ff 50%, #b44dff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(255,0,0,0.7)); }
+      50% { filter: drop-shadow(0 0 28px rgba(255,0,0,1)) drop-shadow(0 0 55px rgba(255,0,0,0.4)); }
+    }
+
+    .splash-sub {
+      font-family: var(--font-main);
+      font-size: 11px;
+      color: var(--text2);
+      letter-spacing: 14px;
+      margin-top: -4px;
+    }
+
+    .splash-tagline {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .splash-loader {
+      width: 240px;
+      margin-top: 26px;
+    }
+
+    .loader-bar {
+      height: 2px;
+      background: rgba(255,0,0,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    [data-theme="madara"] .loader-bar {
+      background: rgba(170,60,255,0.1);
+    }
+
+    .loader-bar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,0,0,0.5), transparent);
+      animation: scanMove 2s linear infinite;
+    }
+
+    [data-theme="madara"] .loader-bar::before {
+      background: linear-gradient(90deg, transparent, rgba(170,60,255,0.6), transparent);
+    }
+
+    @keyframes scanMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent), #ff6666);
+      box-shadow: 0 0 8px var(--accent);
+      transition: width .1s linear;
+      border-radius: 2px;
+    }
+
+    [data-theme="madara"] .loader-fill {
+      background: linear-gradient(90deg, var(--accent2), var(--accent), #d490ff);
+    }
+
+    .loader-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent2);
+      letter-spacing: 2px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .splash-version {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    /* ── LOGIN OVERLAY ── */
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .login-title {
+      font-family: var(--font-main);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--accent);
+      text-shadow: var(--glow-c);
+    }
+
+    .login-input {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255,0,0,0.06);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 2px;
+      outline: none;
+      width: 260px;
+      text-align: center;
+      transition: all .2s;
+    }
+
+    [data-theme="madara"] .login-input {
+      background: rgba(170,60,255,0.06);
+    }
+
+    .login-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(255,0,0,0.3);
+    }
+
+    .login-btn {
+      padding: 12px 32px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: var(--font-main);
+      font-weight: 700;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: var(--boost-shadow);
+      transition: all .2s;
+    }
+
+    .login-btn:active {
+      transform: scale(.93);
+    }
+
+    .login-msg {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text3);
+      min-height: 18px;
+    }
+
+    /* ── APP SHELL ── */
+    #app {
+      display: none;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: var(--top-h);
+      min-height: var(--top-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: linear-gradient(180deg, rgba(10,0,0,0.99) 0%, rgba(15,0,0,0.96) 100%);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 100;
+    }
+
+    [data-theme="madara"] .topbar {
+      background: linear-gradient(180deg, rgba(6,0,10,0.99) 0%, rgba(12,0,20,0.96) 100%);
+    }
+
+    .topbar::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--dark-accent), transparent);
+      opacity: .5;
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-shadow: var(--glow-c);
+    }
+
+    .tier-badge {
+      font-family: var(--font-main);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 2px;
+      background: rgba(255,0,0,0.1);
+      border: 1px solid var(--border2);
+      color: var(--accent);
+    }
+
+    [data-theme="madara"] .tier-badge {
+      background: rgba(160,50,255,0.1);
+    }
+
+    .tier-badge.vip {
+      background: linear-gradient(135deg,rgba(255,0,0,.2),rgba(139,0,0,.2));
+      border-color: rgba(255,0,0,.5);
+      color: #ff4444;
+    }
+
+    [data-theme="madara"] .tier-badge.vip {
+      background: linear-gradient(135deg, rgba(160,60,255,.2), rgba(90,10,160,.2));
+      border-color: rgba(180,70,255,.5);
+      color: #c880ff;
+    }
+
+    .tier-badge.admin {
+      background: linear-gradient(135deg, #ffaa00, #ff6600);
+      border-color: #ffaa00;
+      color: #000;
+      text-shadow: 0 0 8px #ffaa00;
+    }
+
+    .tier-badge.free {
+      background: linear-gradient(135deg, #00aaff, #0066cc);
+      border-color: #00aaff;
+      color: #fff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-toggle-btn {
+      background: none;
+      border: 1px solid var(--border2);
+      color: var(--text2);
+      padding: 4px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: var(--font-main);
+      font-size: 8px;
+      letter-spacing: 1px;
+      transition: all .2s;
+    }
+
+    .theme-toggle-btn:active {
+      background: var(--accent3);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    .status-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    /* ── PAGES CONTAINER ── */
+    .pages-container {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 14px calc(var(--nav-h) + var(--safe-bottom) + 16px);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .page-scroll::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 2px;
+    }
+
+    /* ── HOME PAGE ── */
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-title-lg {
+      font-family: var(--font-main);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-shadow: var(--glow-c);
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text3);
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-main);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text2);
+      letter-spacing: 3px;
+      margin: 16px 0 10px;
+      text-transform: uppercase;
+    }
+
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 18px;
+      background: linear-gradient(135deg, var(--hero-gradient) 0%, var(--hero-gradient2) 100%);
+      border: 1px solid var(--border2);
+      border-radius: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: conic-gradient(from 0deg at 25% 30%, rgba(255,0,0,0.05) 0deg, transparent 120deg, rgba(139,0,0,0.05) 240deg, transparent 360deg);
+      animation: heroConic 20s linear infinite;
+    }
+
+    [data-theme="madara"] .hero-section::before {
+      background: conic-gradient(from 0deg at 25% 30%, rgba(170,60,255,0.06) 0deg, transparent 120deg, rgba(100,20,180,0.06) 240deg, transparent 360deg);
+    }
+
+    @keyframes heroConic {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: var(--font-main);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 2px;
+      color: var(--text);
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--dark-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 8px var(--accent));
+    }
+
+    .hero-desc {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    .boost-btn {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(145deg, var(--accent), var(--accent2));
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      box-shadow: var(--boost-shadow), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: all .2s ease;
+    }
+
+    .boost-btn:active {
+      transform: scale(.92);
+      box-shadow: var(--boost-shadow-active);
+    }
+
+    .boost-btn span {
+      font-family: var(--font-main);
+      font-size: 8px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,0,0,0.5), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    [data-theme="madara"] .stat-card::before {
+      background: linear-gradient(90deg, transparent, rgba(170,60,255,0.5), transparent);
+    }
+
+    .stat-label {
+      font-family: var(--font-main);
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: var(--font-main);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      text-shadow: 0 0 14px rgba(255,0,0,0.6);
+    }
+
+    [data-theme="madara"] .stat-value {
+      text-shadow: 0 0 14px rgba(170,60,255,0.6);
+    }
+
+    .stat-value span {
+      font-size: 13px;
+      color: var(--text3);
+    }
+
+    .stat-bar {
+      height: 3px;
+      background: rgba(255,0,0,0.07);
+      border-radius: 2px;
+      margin: 8px 0 6px;
+      overflow: hidden;
+    }
+
+    [data-theme="madara"] .stat-bar {
+      background: rgba(170,60,255,0.07);
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      width: 0%;
+      transition: width 1s ease;
+      position: relative;
+    }
+
+    .stat-bar-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -3px;
+      bottom: -3px;
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .stat-bar-fill.green {
+      background: linear-gradient(90deg, rgba(255,0,0,.5), var(--accent));
+    }
+
+    .stat-bar-fill.green::after {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .stat-bar-fill.yellow {
+      background: linear-gradient(90deg, rgba(255,100,0,.4), var(--yellow));
+    }
+
+    .stat-bar-fill.yellow::after {
+      background: var(--yellow);
+      box-shadow: 0 0 8px var(--yellow);
+    }
+
+    .stat-bar-fill.blue {
+      background: linear-gradient(90deg, rgba(255,0,0,.4), var(--accent));
+    }
+
+    .stat-bar-fill.blue::after {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .stat-bar-fill.red {
+      background: linear-gradient(90deg, rgba(255,0,0,.4), var(--red));
+    }
+
+    .stat-bar-fill.red::after {
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+    }
+
+    .stat-status {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 1px;
+    }
+
+    .perf-score-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(255,0,0,0.07) 0%, rgba(139,0,0,0.04) 100%);
+      border: 1px solid rgba(255,0,0,0.22);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="madara"] .perf-score-card {
+      background: linear-gradient(135deg, rgba(160,50,255,0.08) 0%, rgba(90,10,160,0.05) 100%);
+      border: 1px solid rgba(170,70,255,0.25);
+    }
+
+    .perf-score-card::before {
+      content: 'PERFORMANCE';
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: rgba(255,0,0,0.25);
+      letter-spacing: 3px;
+    }
+
+    .perf-label {
+      font-family: var(--font-main);
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+
+    .perf-score-val {
+      font-family: var(--font-main);
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--dark-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px var(--accent));
+    }
+
+    .perf-grade {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .score-ring {
+      width: 82px;
+      height: 82px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .qa-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      cursor: pointer;
+      transition: all .2s ease;
+      color: var(--accent);
+    }
+
+    .qa-btn:active {
+      transform: scale(.88);
+      background: rgba(255,0,0,0.08);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(255,0,0,0.3);
+    }
+
+    .qa-btn span {
+      font-family: var(--font-main);
+      font-size: 8px;
+      color: var(--text2);
+      letter-spacing: 1px;
+    }
+
+    /* ── AIMLAB SUPPORT TOOLS ── */
+    .support-tool {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .support-tool .tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .support-tool .tool-name {
+      font-family: var(--font-main);
+      font-size: 13px;
+      color: var(--text2);
+      letter-spacing: 2px;
+    }
+
+    .support-tool .tool-desc {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text3);
+      letter-spacing: 1px;
+    }
+
+    .support-tool .tool-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-input {
+      width: 70px;
+      padding: 8px;
+      background: rgba(255,0,0,0.05);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: center;
+      outline: none;
+    }
+
+    [data-theme="madara"] .tool-input {
+      background: rgba(170,60,255,0.05);
+    }
+
+    .tool-apply {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255,0,0,0.4);
+      transition: all .2s;
+    }
+
+    .tool-apply:active {
+      transform: scale(.93);
+    }
+
+    .tool-apply:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .locked-badge {
+      font-size: 9px;
+      color: var(--text3);
+      font-family: var(--font-mono);
+      background: rgba(255,0,0,0.1);
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .apply-all-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: var(--boost-shadow);
+      margin-top: 8px;
+      margin-bottom: 16px;
+      transition: all .2s;
+    }
+
+    .apply-all-btn:active {
+      transform: scale(.95);
+      box-shadow: var(--boost-shadow-active);
+    }
+
+    /* ── VIP TOGGLES ── */
+    .vip-toggle-container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .vip-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,0,0,0.05);
+    }
+
+    .vip-toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .vip-toggle-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text2);
+      letter-spacing: 1px;
+    }
+
+    .vip-toggle-label small {
+      font-size: 8px;
+      color: var(--text3);
+      display: block;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: rgba(255,0,0,0.15);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .toggle-switch.active {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: left .2s;
+    }
+
+    .toggle-switch.active::after {
+      left: 22px;
+    }
+
+    /* ── MINI TERMINAL ── */
+    .mini-terminal {
+      background: #0a0a0a;
+      border: 1px solid rgba(0,255,0,0.4);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      color: #0f0;
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 9px;
+      line-height: 1.6;
+    }
+
+    .mini-terminal .terminal-line {
+      opacity: 0.8;
+    }
+
+    .mini-terminal .terminal-line.cmd {
+      color: #0f0;
+    }
+
+    .mini-terminal .terminal-line.info {
+      color: #aaa;
+    }
+
+    .mini-terminal .terminal-line.success {
+      color: #0f0;
+      text-shadow: 0 0 5px #0f0;
+    }
+
+    /* ── FPS CHART ── */
+    .chart-container {
+      margin: 16px 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .chart-title {
+      font-family: var(--font-main);
+      font-size: 10px;
+      color: var(--text2);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    canvas#fpsCanvas {
+      width: 100%;
+      height: 160px;
+      display: block;
+      background: var(--bg3);
+      border-radius: 8px;
+    }
+
+    /* ── POPUP NOTIFICATION ── */
+    .popup-notification {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-content {
+      background: linear-gradient(160deg, #1a0000, #0a0000);
+      border: 1px solid rgba(255,0,0,0.4);
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 320px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(255,0,0,0.3);
+    }
+
+    [data-theme="madara"] .popup-content {
+      background: linear-gradient(160deg, #1a0030, #06000a);
+      border-color: rgba(180,70,255,0.4);
+    }
+
+    .popup-title {
+      font-family: var(--font-main);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-shadow: var(--glow-c);
+    }
+
+    .popup-message {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.9;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .popup-close {
+      padding: 10px 28px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(255,0,0,0.4);
+      transition: all .2s;
+    }
+
+    .popup-close:active {
+      transform: scale(0.93);
+    }
+
+    /* ── PRICE TABLE ── */
+    .price-table {
+      width: 100%;
+      margin: 10px 0;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    .price-table th {
+      background: rgba(255,0,0,0.08);
+      padding: 8px;
+      text-align: left;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .price-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .live-clock {
+      font-family: var(--font-main);
+      font-size: 18px;
+      color: var(--accent);
+      text-shadow: var(--glow-c);
+      margin: 12px 0;
+      letter-spacing: 3px;
+    }
+
+    .admin-form {
+      margin-bottom: 12px;
+    }
+
+    .admin-form label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text2);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .admin-form input,
+    .admin-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      background: rgba(255,0,0,0.06);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      font-family: var(--font-mono);
+    }
+
+    .admin-list {
+      max-height: 300px;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px;
+      border-bottom: 1px solid rgba(255,0,0,0.1);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .admin-list-item button {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,0,0,0.2);
+      color: var(--text);
+      font-size: 9px;
+      cursor: pointer;
+    }
+
+    .zalo-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #008fe5, #0068a5);
+      border: none;
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 10px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 14px rgba(0,110,220,0.3);
+      transition: all .2s;
+      margin: 4px;
+    }
+
+    .zalo-link-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-h) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      display: flex;
+      align-items: center;
+      background: linear-gradient(0deg, rgba(10,0,0,0.99) 0%, rgba(15,0,0,0.96) 100%);
+      border-top: 1px solid var(--border);
+      z-index: 500;
+    }
+
+    [data-theme="madara"] .bottom-nav {
+      background: linear-gradient(0deg, rgba(6,0,10,0.99) 0%, rgba(12,0,20,0.96) 100%);
+    }
+
+    .bottom-nav::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent3), var(--accent3), transparent);
+      opacity: .6;
+    }
+
+    .bnav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text3);
+      padding: 6px 2px;
+      transition: all .2s;
+      position: relative;
+      font-family: var(--font-body);
+    }
+
+    .bnav-btn::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 22%;
+      right: 22%;
+      height: 2px;
+      border-radius: 0 0 3px 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .bnav-btn.active {
+      color: var(--accent);
+    }
+
+    .bnav-btn.active::before {
+      transform: scaleX(1);
+    }
+
+    .bnav-btn span {
+      font-family: var(--font-main);
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(15,0,0,0.96);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      z-index: 9000;
+      opacity: 0;
+      transition: all .3s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 0 22px rgba(255,0,0,0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    [data-theme="madara"] .toast {
+      background: rgba(15,0,25,0.96);
+      box-shadow: 0 0 22px rgba(170,60,255,0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── RESPONSIVE ADJUSTMENTS ── */
+    @media (max-width: 380px) {
+      .hero-title { font-size: 18px; }
+      .perf-score-val { font-size: 42px; }
+      .stat-value { font-size: 24px; }
+    }
+  </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey: "AIzaSyBMVojgoKF43R11zUOv_xIFy-3dfDKyiL8",
+    authDomain: "dmcmcmc.firebaseapp.com",
+    projectId: "dmcmcmc",
+    databaseURL: "https://dmcmcmc-default-rtdb.asia-southeast1.firebasedatabase.app"
+  });
+  const db = firebase.database();
+</script>
+</head>
+<body>
+<script>
+  // === DOMAIN LOCK CHO NETLIFY ===
+  const ALLOWED = 'anhquanapp.netlify.app';  // ← thay bằng domain thật
+
+  const host = window.location.hostname;
+  if (host !== ALLOWED && host !== 'localhost' && window.location.protocol !== 'file:') {
+    document.body.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0a0000;color:#ff1a1a;font-family:'Orbitron',monospace;text-align:center;flex-direction:column;gap:20px;">
+        <h1>🚫 TRUY CẬP BỊ TỪ CHỐI</h1>
+        <p>Ứng dụng chỉ hoạt động trên domain chính thức.</p>
+        <p>Liên hệ <a href="https://zalo.me/0767104150" style="color:#00aaff;">Admin</a></p>
+      </div>`;
+    throw new Error('Domain không hợp lệ');
+  }
+</script>
+<!-- SPLASH SCREEN -->
+<div id="splash-screen">
+  <div class="splash-bg"></div>
+  <div class="splash-grid"></div>
+  <div class="splash-content">
+    <div class="sharingan-container">
+      <div class="eye-outer"></div>
+      <div class="eye-middle">
+        <div class="tomoe tomoe-1"></div>
+        <div class="tomoe tomoe-2"></div>
+        <div class="tomoe tomoe-3"></div>
+        <div class="mk-spiral"></div>
+      </div>
+      <div class="eye-pupil"></div>
+    </div>
+    <div class="splash-title">ZWIX APP</div>
+    <div class="splash-sub">UBBERHEADLOCK</div>
+    <div class="splash-tagline">BẢN QUYỀN THUỘC VỀ ZWIX TEAM©</div>
+    <div class="splash-loader">
+      <div class="loader-bar"><div class="loader-fill" id="splash-loader-fill"></div></div>
+      <div class="loader-text" id="splash-loader-text">AN TOÀN - UY TÍN - CHẤT LƯỢNG</div>
+    </div>
+    <div class="splash-version">ZWIX LOCK V7</div>
+  </div>
+</div>
+
+<!-- LOGIN OVERLAY -->
+<div id="login-overlay" style="display:none;">
+  <div class="login-title">🔐 ZWIX SYSTEM</div>
+  <input class="login-input" id="login-key-input" placeholder="Nhập key (VD: Zwix_A7K2_0123)" autocomplete="off">
+  <button class="login-btn" onclick="submitLogin()">MỞ KHÓA</button>
+  <div class="login-msg" id="login-msg"></div>
+  <div style="margin-top:18px; display: flex; flex-direction: column; align-items: center;">
+    <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-bottom:8px;">Mua key liên hệ Admin qua Zalo</div>
+    <button class="zalo-link-btn" onclick="window.location.href='https://zalo.me/0767104150'">BẤM VÀO ĐÂY ĐỂ MUA KEY</button>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px;">Sai key tự động chuyển hướng Zalo</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-logo">
+      <svg width="22" height="22" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" stroke="currentColor" stroke-width="2" fill="none" opacity="0.6"/><circle cx="30" cy="30" r="12" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="30" cy="30" r="4" fill="currentColor"/></svg>
+      <span>ZWIX APP</span>
+    </div>
+    <span class="tier-badge" id="tier-badge">MADE BY ZWIXTEAM</span>
+    <div class="topbar-right">
+      <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()">🔴 OBITO</button>
+      <div class="status-dot"></div>
+      <span class="status-text">ACTIVE</span>
+    </div>
+  </div>
+
+  <div class="pages-container">
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="page-scroll">
+        <div class="hero-section">
+          <div class="hero-text">
+            <div class="hero-title">PREMIU.<br><span>OPTIMIZER</span></div>
+            <div class="hero-desc">ĐƯỢC THIẾT KẾ BỞI TEAM ZWIX</div>
+          </div>
+          <button class="boost-btn" onclick="openTerminalBoost()"><span>BOOST NOW</span></button>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">📈 REAL-TIME FPS MONITOR</div>
+          <canvas id="fpsCanvas"></canvas>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">FPS</div><div class="stat-value" id="val-fps">--</div><div class="stat-bar"><div class="stat-bar-fill green" id="bar-fps"></div></div><div class="stat-status">Scanning...</div></div>
+          <div class="stat-card"><div class="stat-label">CPU</div><div class="stat-value" id="val-cpu">--<span>%</span></div><div class="stat-bar"><div class="stat-bar-fill yellow" id="bar-cpu"></div></div><div class="stat-status">Scanning...</div></div>
+          <div class="stat-card"><div class="stat-label">RAM</div><div class="stat-value" id="val-ram">--<span>%</span></div><div class="stat-bar"><div class="stat-bar-fill blue" id="bar-ram"></div></div><div class="stat-status">Scanning...</div></div>
+          <div class="stat-card"><div class="stat-label">TEMP</div><div class="stat-value" id="val-temp">--<span>°</span></div><div class="stat-bar"><div class="stat-bar-fill red" id="bar-temp"></div></div><div class="stat-status">Scanning...</div></div>
+        </div>
+        <div class="perf-score-card">
+          <div>
+            <div class="perf-label">PERFORMANCE SCORE</div>
+            <div class="perf-score-val" id="perf-score">0</div>
+            <div class="perf-grade" id="perf-grade">ANALYZING...</div>
+          </div>
+          <svg class="score-ring" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--bg4)" stroke-width="6"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" id="score-ring-circle" style="transform:rotate(-90deg);transform-origin:center;"/>
+          </svg>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="quickAction('clear')"><span>Clear RAM</span></button>
+          <button class="qa-btn" onclick="quickAction('cool')"><span>Cool Down</span></button>
+          <button class="qa-btn" onclick="quickAction('boost')"><span>FPS Boost</span></button>
+          <button class="qa-btn" onclick="quickAction('network')"><span>Net Fix</span></button>
+        </div>
+        <!-- MINI TERMINAL TÍCH HỢP TRÊN HOME -->
+        <div class="mini-terminal" id="home-mini-terminal">
+          <div class="terminal-line cmd">> ZWIX Engine v7 sẵn sàng.</div>
+          <div class="terminal-line info">> Gõ 'help' để xem lệnh.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AIMLAB PAGE -->
+    <div class="page" id="page-aimlab">
+      <div class="page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">AIM LAB</div>
+          <div class="section-sub">Công cụ hỗ trợ tập luyện (không hack)</div>
+        </div>
+        <div id="support-tools-container"></div>
+        <button class="apply-all-btn" onclick="applyAllSupport()">⚡ APPLY ALL SUPPORT</button>
+        <div class="section-title">⚡ VIP TOGGLES (Mở rộng)</div>
+        <div class="vip-toggle-container" id="vip-toggles"></div>
+        <button id="openFreeFireBtn" style="display:none; width:100%; margin-top:16px; padding:16px; border-radius:14px; background:linear-gradient(135deg, #ff6600, #ff3300); color:#fff; font-family:var(--font-main); font-weight:700; letter-spacing:3px; border:none; box-shadow:0 0 20px #ff6600; cursor:pointer;" onclick="openFreeFire()">🔥 MỞ FREE FIRE</button>
+      </div>
+    </div>
+
+    <!-- BOOST PAGE -->
+    <div class="page" id="page-boost">
+      <div class="page-scroll" style="display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div class="section-title-lg" style="margin-bottom:20px;">TERMINAL BOOST</div>
+          <button class="boost-btn" style="padding:20px 40px; font-size:18px;" onclick="openTerminalBoost()">▶ KHỞI ĐỘNG BOOST</button>
+          <div class="mini-terminal" id="boost-mini-terminal" style="text-align:left; margin-top:20px;">
+            <div class="terminal-line info">> Sẵn sàng nhận lệnh boost.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP PAGE -->
+    <div class="page" id="page-vip">
+      <div class="page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">VIP ACCESS</div>
+          <div class="section-sub">ĐIỀN KEY VÀ GIA HẠN⚡</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:20px;margin-bottom:14px;">
+          <div style="font-family:var(--font-main);font-size:13px;color:var(--accent);margin-bottom:6px;">🔑 Gia hạn key</div>
+          <input id="vip-key-input" class="login-input" placeholder="Nhập key" onkeyup="autoActivateKey(event)" style="width:100%; margin-bottom:10px;">
+          <div id="vip-key-msg" class="login-msg"></div>
+          <div id="key-expiry-info" style="margin-top:10px;text-align:center;font-family:var(--font-mono);font-size:9px;color:var(--text3);"></div>
+        </div>
+        <div class="section-title">⚡ BẢNG GIÁ KEY APP ZWIX</div>
+        <table class="price-table">
+          <thead><tr><th>LOẠI</th><th>GIÁ</th></tr></thead>
+          <tbody>
+            <tr><td>NGÀY</td><td>10K/KEY</td></tr>
+            <tr><td>TUẦN</td><td>60K/KEY</td></tr>
+            <tr><td>THÁNG</td><td>250K/KEY</td></tr>
+            <tr><td>VĨNH VIỄN</td><td>450K/KEY</td></tr>
+          </tbody>
+        </table>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin:8px 0;text-align:center;">🔥 GIÁ NEW 2026</div>
+        <div class="live-clock" id="live-clock">--</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:10px;text-align:center;">
+          ADMIN : ANHQUAN , TPHUZ , MHOAG<br>
+          SDT TỔNG : <a class="zalo-link-btn" style="padding:4px 14px;font-size:9px;" href="https://zalo.me/0767104150">BẤM VÔ ĐÂY ĐỂ TRUY CẬP</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div class="page" id="page-admin">
+      <div class="page-scroll" id="admin-page-scroll">
+        <div class="section-header">
+          <div class="section-title-lg">ADMIN</div>
+          <div class="section-sub">Quản lý key hệ thống</div>
+        </div>
+        <div id="admin-content" style="display:none;">
+          <div class="section-title">🔧 TẠO KEY MỚI</div>
+          <div class="admin-form">
+            <label>Key Code</label><input type="text" id="newKeyCode" placeholder="VD: ZWIX_CUSTOM1">
+            <label>Loại</label>
+            <select id="newKeyType">
+              <option value="day">Ngày (1 ngày)</option>
+              <option value="week">Tuần (7 ngày)</option>
+              <option value="month">Tháng (30 ngày)</option>
+              <option value="perm">Vĩnh viễn</option>
+            </select>
+            <label>Thời hạn (ngày)</label>
+            <input type="number" id="newKeyDuration" value="1" min="1">
+            <button class="login-btn" style="margin-top:8px;" onclick="createCustomKey()">➕ TẠO KEY</button>
+          </div>
+          <div class="section-title">📋 DANH SÁCH KEY TÙY CHỈNH</div>
+          <div class="admin-list" id="customKeyList"></div>
+          <div class="section-title" style="margin-top:16px;">🚫 BANNED KEYS</div>
+          <div class="admin-list" id="bannedKeyList"></div>
+          <button class="login-btn" style="margin-top:20px; background:#444;" onclick="logoutVIP()">🚪 LOGOUT & XÓA KEY</button>
+        </div>
+        <div id="admin-guest-warning" style="display:none;">
+          <div class="popup-content" style="border-color:#ff4444; text-align:center;">
+            <div style="font-size:40px; margin-bottom:10px;">🚫</div>
+            <div style="font-family:var(--font-main);font-size:14px;color:#ff4444;letter-spacing:2px;margin-bottom:10px;">CẢNH BÁO NGƯỜI DÙNG</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text2);line-height:1.8;text-align:left;">
+              Tab này dành cho <b style="color:#ffaa00;">ADMIN</b> - những người điều hành.<br>
+              Khách mua vui lòng <b style="color:#ff4444;">KHÔNG VÀO TAB NÀY</b>!<br><br>
+              ⚡ Nếu truy cập <b style="color:#ff4444;">quá 3 lần</b> sẽ bị <b style="color:#ff0000;">RESET KEY</b> và <b style="color:#ff0000;">KHÔNG HOÀN TIỀN</b>!<br>
+              Mọi hậu quả tự chịu!<br><br>
+              📞 LH: <b style="color:#00c8ff;">0382935993 (Bao)</b>
+            </div>
+            <button class="login-btn" style="margin-top: 16px; background: linear-gradient(135deg, #444, #222);" onclick="dismissAdminWarning()">TÔI ĐÃ HIỂU, QUAY LẠI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="bnav-btn active" data-page="home" onclick="switchPage('home')"><span>Home</span></button>
+    <button class="bnav-btn" data-page="aimlab" onclick="switchPage('aimlab')"><span>Aim Lab</span></button>
+    <button class="bnav-btn" data-page="boost" onclick="switchPage('boost')"><span>Boost</span></button>
+    <button class="bnav-btn" data-page="vip" onclick="switchPage('vip')"><span>VIP</span></button>
+    <button class="bnav-btn" data-page="admin" onclick="switchPage('admin')"><span>Admin</span></button>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<script>
+// ==================== TOÀN BỘ LOGIC (GIỮ NGUYÊN + MỞ RỘNG) ====================
+(function(){
+  const ZALO_LINK = 'https://zalo.me/0767104150';
+  const ADMIN_KEY = 'ZWIXDEVKEY';
+
+  // ── AUDIO ──
+  let audioCtx = null;
+  function getCtx(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+  function playSound(t){
+    try{
+      const ctx = getCtx(), g = ctx.createGain(); g.connect(ctx.destination);
+      if(t==='click'){
+        const o = ctx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(880,ctx.currentTime); o.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+0.08);
+        g.gain.setValueAtTime(0.15,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.1); o.connect(g); o.start(ctx.currentTime); o.stop(ctx.currentTime+0.1);
+      } else if(t==='success'){
+        [523,659,784].forEach((f,i)=>{
+          const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=f; const gg=ctx.createGain();
+          gg.gain.setValueAtTime(0,ctx.currentTime+i*0.08); gg.gain.linearRampToValueAtTime(0.1,ctx.currentTime+i*0.08+0.04);
+          gg.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.08+0.2); o.connect(gg); gg.connect(ctx.destination);
+          o.start(ctx.currentTime+i*0.08); o.stop(ctx.currentTime+i*0.08+0.25);
+        });
+      } else if(t==='boost'){
+        const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(200,ctx.currentTime); o.frequency.exponentialRampToValueAtTime(1200,ctx.currentTime+0.5);
+        g.gain.setValueAtTime(0.12,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.5); o.connect(g); o.start(); o.stop(ctx.currentTime+0.5);
+      }
+    }catch(e){}
+  }
+
+  // ── THEME ──
+  window.toggleTheme = function(){
+    const n = document.documentElement.getAttribute('data-theme')==='obito'?'madara':'obito';
+    document.documentElement.setAttribute('data-theme', n); localStorage.setItem('app_theme', n);
+    document.getElementById('theme-toggle-btn').innerHTML = n==='obito'?'🔴 OBITO':'🟣 MADARA';
+  };
+  const savedTheme = localStorage.getItem('app_theme')||'obito';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('theme-toggle-btn').innerHTML = savedTheme==='obito'?'🔴 OBITO':'🟣 MADARA';
+
+  // ── KEY DATABASE (400 + 10 FREE) ──
+  const ALL_KEYS = (()=>{
+    let arr = [];
+    for(let i=1;i<=250;i++) arr.push({ key:`Zwix_D${String(i).padStart(3,'0')}_D`, type:'day', durationDays:1 });
+    for(let i=1;i<=50;i++) arr.push({ key:`Zwix_W${String(i).padStart(3,'0')}_W`, type:'week', durationDays:7 });
+    for(let i=1;i<=50;i++) arr.push({ key:`Zwix_M${String(i).padStart(3,'0')}_M`, type:'month', durationDays:30 });
+    for(let i=1;i<=50;i++) arr.push({ key:`Zwix_P${String(i).padStart(3,'0')}_V`, type:'perm', durationDays:9999 });
+    return arr;
+  })();
+  const FREE_KEYS = (()=>{
+    const codes = ['A1B2C3','D4E5F6','G7H8I9','J0K1L2','M3N4O5','P6Q7R8','S9T0U1','V2W3X4','Y5Z6A7','B8C9D0'];
+    return codes.map(c=>({ key:`FREE_${c}`, type:'free', durationDays:1 }));
+  })();
+
+  function mergeAllKeys(){
+    const custom = JSON.parse(localStorage.getItem('zwix_custom_keys')||'[]');
+    const banned = JSON.parse(localStorage.getItem('zwix_banned_keys')||'[]');
+    return [...ALL_KEYS, ...custom, ...FREE_KEYS].filter(k => !banned.includes(k.key));
+  }
+
+  // ── ACTIVE KEY MANAGEMENT ──
+  function getActiveKeyData(){ try{ return JSON.parse(localStorage.getItem('zwix_active_key')); }catch(e){ return null; } }
+  function setActiveKeyData(d){ localStorage.setItem('zwix_active_key', JSON.stringify(d)); }
+  function clearActiveKeyData(){ localStorage.removeItem('zwix_active_key'); }
+  function checkKeyExpiry(){ const d = getActiveKeyData(); return d && Date.now() < d.expiresAt; }
+  function isAdmin(){ const d = getActiveKeyData(); return d && d.key===ADMIN_KEY; }
+  function isVIP(){ const d = getActiveKeyData(); return d && d.type!=='free' && d.key!==ADMIN_KEY; }
+  function isFree(){ const d = getActiveKeyData(); return d && d.type==='free'; }
+
+  // ── SPLASH & LOGIN ──
+  window.addEventListener('DOMContentLoaded', ()=>{
+    const fill = document.getElementById('splash-loader-fill'), text = document.getElementById('splash-loader-text');
+    let pct = 0;
+    const iv = setInterval(()=>{
+      pct += Math.random()*18+5; if(pct>100) pct=100;
+      if(fill) fill.style.width = pct+'%';
+      if(text) text.textContent = pct>=80?'READY.':'LOADING...';
+      if(pct>=100){
+        clearInterval(iv);
+        setTimeout(()=>{
+          const splash = document.getElementById('splash-screen'); if(splash) splash.style.opacity='0';
+          const login = document.getElementById('login-overlay'); if(login) login.style.display='flex';
+          setTimeout(()=>{ if(splash) splash.style.display='none'; checkLoginStatus(); },600);
+        },400);
+      }
+    },180);
+  });
+
+  function checkLoginStatus(){
+    const data = getActiveKeyData();
+    if(data && checkKeyExpiry()){
+      showApp();
+      updateUI();
+    } else {
+      if(data) clearActiveKeyData();
+      document.getElementById('login-overlay').style.display = 'flex';
+      document.getElementById('app').style.display = 'none';
+    }
+  }
+
+  window.submitLogin = async function(){
+    const input = document.getElementById('login-key-input'), msg = document.getElementById('login-msg');
+    const key = input.value.trim().toUpperCase();
+    if(!key){ msg.style.color='#ff4444'; msg.textContent='❌ Vui lòng nhập key!'; return; }
+    if(key===ADMIN_KEY){
+      setActiveKeyData({ key, expiresAt:Date.now()+9999*86400000, type:'admin' });
+      playSound('success'); msg.textContent='👑 ADMIN MODE'; showApp(); updateUI(); showToast('👑 Admin mode!'); return;
+    }
+    const snap = await db.ref('keys/'+key).get();
+    if(!snap.exists()){ msg.textContent='❌ Key không đúng! Chuyển Zalo...'; setTimeout(()=>window.location.href=ZALO_LINK,1000); return; }
+    const kData = snap.val();
+    if(kData.banned){ msg.textContent='🚫 KEY BỊ ĐÌNH CHỈ!'; setTimeout(()=>window.location.href=ZALO_LINK,1500); return; }
+    if(kData.used){ msg.textContent='⚠️ Key đã được dùng rồi!'; return; }
+    await db.ref('keys/'+key).update({ used:true, usedAt:Date.now() });
+    const expiresAt = Date.now() + kData.durationDays*86400000;
+    setActiveKeyData({ key, expiresAt, type:kData.type });
+    playSound('success'); msg.textContent=`✅ Thành công! Hết hạn: ${new Date(expiresAt).toLocaleDateString()}`;
+    showApp(); updateUI(); showToast('👑 Đăng nhập thành công!');
+  };
+
+  function showApp(){
+    document.getElementById('login-overlay').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    initApp();
+  }
+
+  function initApp(){
+    startStats();
+    loadSupportTools();
+    loadToggles();
+    updateClock();
+    setInterval(updateClock,1000);
+    updateAdminUI();
+    if(isAdmin()) buildCustomKeyList();
+    // Thêm dòng log mini terminal
+    addMiniLog('home', 'Hệ thống sẵn sàng.');
+  }
+
+  // ── STATS & FPS CHART ──
+  let fpsHistory = new Array(40).fill(60);
+  function startStats(){
+    updateStats();
+    setInterval(updateStats,1000);
+    drawChart();
+    setInterval(drawChart,1000);
+  }
+  function updateStats(){
+    const fps=Math.floor(Math.random()*45+45), cpu=Math.floor(Math.random()*40+20), ram=Math.floor(Math.random()*35+40), temp=Math.floor(Math.random()*25+35);
+    document.getElementById('val-fps').innerHTML=fps;
+    document.getElementById('val-cpu').innerHTML=cpu+'%';
+    document.getElementById('val-ram').innerHTML=ram+'%';
+    document.getElementById('val-temp').innerHTML=temp+'°';
+    document.getElementById('bar-fps').style.width=(fps/90*100)+'%';
+    document.getElementById('bar-cpu').style.width=cpu+'%';
+    document.getElementById('bar-ram').style.width=ram+'%';
+    document.getElementById('bar-temp').style.width=(temp/80*100)+'%';
+    fpsHistory.push(fps); fpsHistory.shift();
+    const score=Math.min(99,Math.round((fps/90*30)+((100-cpu)/100*25)+((100-ram)/100*25)+((80-temp)/80*20)));
+    document.getElementById('perf-score').innerHTML=score;
+    document.getElementById('perf-grade').innerHTML=score>=80?'EXCELLENT':score>=65?'GOOD':score>=50?'NORMAL':'LOW';
+    const c=document.getElementById('score-ring-circle'); if(c) c.style.strokeDashoffset=(2*Math.PI*32)-(score/100*(2*Math.PI*32));
+  }
+  function drawChart(){
+    const canvas=document.getElementById('fpsCanvas'); if(!canvas) return;
+    const ctx=canvas.getContext('2d'), w=canvas.width=canvas.offsetWidth, h=canvas.height=canvas.offsetHeight;
+    ctx.clearRect(0,0,w,h);
+    ctx.beginPath(); ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#ff1a1a';
+    ctx.lineWidth=2; ctx.shadowBlur=8; ctx.shadowColor='rgba(255,0,0,0.5)';
+    for(let i=0;i<fpsHistory.length;i++){
+      const x=i/(fpsHistory.length-1)*w, y=h-(fpsHistory[i]/90*h)-10;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke(); ctx.shadowBlur=0;
+  }
+
+  // ── MINI TERMINAL ──
+  function addMiniLog(page, msg, type='info'){
+    const id = page==='home'?'home-mini-terminal':'boost-mini-terminal';
+    const term = document.getElementById(id);
+    if(!term) return;
+    const line = document.createElement('div');
+    line.className = 'terminal-line '+type;
+    line.textContent = '> ' + msg;
+    term.appendChild(line);
+    term.scrollTop = term.scrollHeight;
+  }
+
+  // ── SUPPORT TOOLS ──
+  const supportTools = [
+    { name:"Nhẹ Tâm", desc:"Độ nhạy tâm ngắm (%)", free:true },
+    { name:"Nhạy Màn", desc:"Độ nhạy cảm ứng", free:true },
+    { name:"Headlock", desc:"Mức bám mục tiêu", free:true },
+    { name:"Bắn chuẩn", desc:"Tốc độ phản xạ", free:true },
+    { name:"Fix Recoil", desc:"Giảm giật súng", free:false },
+    { name:"Fake radar", desc:"chống quét", free:false },
+    { name:"Aim Assist", desc:"Hỗ trợ ngắm", free:false },
+    { name:"Fix khựng", desc:"giảm khựng", free:false },
+    { name:"Fake aim", desc:"fake aim x y", free:false },
+    { name:"Optimize", desc:"tối ưu", free:false }
+  ];
+  window.loadSupportTools = function(){
+    const container = document.getElementById('support-tools-container'); if(!container) return;
+    const data = getActiveKeyData(); const userType = data ? data.type : 'free';
+    container.innerHTML = '';
+    supportTools.forEach((tool,i)=>{
+      const allowed = isAdmin() ? true : (userType==='free' ? tool.free : true);
+      const div = document.createElement('div'); div.className = 'support-tool';
+      div.innerHTML = `
+        <div class="tool-header"><div><div class="tool-name">${tool.name}</div><div class="tool-desc">${tool.desc}</div></div>${!allowed?'<span class="locked-badge">🔒 VIP</span>':''}</div>
+        <div class="tool-controls">
+          <input class="tool-input" type="number" min="0" max="100" value="${localStorage.getItem('support_'+i)||50}" onchange="localStorage.setItem('support_'+i,this.value)">
+          <button class="tool-apply" ${!allowed?'disabled':''} onclick="applySupport('${tool.name}',${i})">APPLY</button>
+        </div>`;
+      container.appendChild(div);
+    });
+  };
+  window.applySupport = function(name,index){
+    const val = document.querySelectorAll('.tool-input')[index]?.value || 50;
+    playSound('success');
+    addMiniLog('home', `Đã áp dụng ${name} ${val}%`, 'success');
+    showPopup(`✅ ${name}`,`Đã áp dụng ${val}% cho <b>${name}</b>.`);
+  };
+  window.applyAllSupport = function(){
+    const inputs = document.querySelectorAll('.tool-input');
+    const data = getActiveKeyData(); const userType = data ? data.type : 'free';
+    let count = 0;
+    supportTools.forEach((tool,i)=>{
+      const allowed = isAdmin() ? true : (userType==='free' ? tool.free : true);
+      if(allowed){
+        const val = Math.min(100, Math.max(0, parseInt(inputs[i]?.value)||50));
+        localStorage.setItem('support_'+i, val);
+        count++;
+      }
+    });
+    playSound('success');
+    addMiniLog('home', `Đã áp dụng tất cả ${count} công cụ.`, 'success');
+    showPopup('⚡ APPLY ALL THÀNH CÔNG', `Tất cả ${count} công cụ hỗ trợ đã được kích hoạt.`);
+  };
+
+  // ── VIP TOGGLES ──
+  const toggleNames = ["Nhạy tâm","Aimlock","Fix lag","SIlent touch","fix Recoil","Tối ưu ram","Nhạy màn","nhẹ tâm","fake aim","Zwix antiband"];
+  window.loadToggles = function(){
+    const container = document.getElementById('vip-toggles'); if(!container) return;
+    const data = getActiveKeyData(); const userType = data ? data.type : 'free';
+    container.innerHTML = '';
+    toggleNames.forEach((name,i)=>{
+      const allowed = isAdmin() ? true : (userType==='free' ? i<4 : true);
+      const state = localStorage.getItem('toggle_'+i)==='1' && allowed;
+      const row = document.createElement('div'); row.className = 'vip-toggle-row';
+      row.innerHTML = `
+        <div class="vip-toggle-label">${name}<small>VIP ${i+1}</small></div>
+        <div class="toggle-switch ${state?'active':''}" data-index="${i}" onclick="${allowed?`toggleSwitch(${i})`:''}" style="${!allowed?'opacity:0.5;pointer-events:none;':''}"></div>`;
+      container.appendChild(row);
+    });
+    checkAllToggles();
+  };
+  window.toggleSwitch = function(index){
+    const cur = localStorage.getItem('toggle_'+index)==='1';
+    localStorage.setItem('toggle_'+index, cur?'0':'1');
+    loadToggles();
+  };
+  function checkAllToggles(){
+    const allOn = toggleNames.every((_,i)=>localStorage.getItem('toggle_'+i)==='1');
+    document.getElementById('openFreeFireBtn').style.display = allOn?'block':'none';
+  }
+  window.openFreeFire = function(){ window.open('https://play.google.com/store/apps/details?id=com.dts.freefireth','_blank'); };
+
+  // ── TERMINAL BOOST ──
+  window.openTerminalBoost = function(){
+    const overlay = document.createElement('div'); overlay.className = 'popup-notification'; overlay.style.zIndex = 10001;
+    overlay.innerHTML = `
+      <div class="popup-content" style="max-width:360px; background:#0a0a0a; border-color:rgba(0,255,0,0.4);">
+        <div class="popup-title" style="color:#0f0; text-shadow:0 0 10px #0f0;">ZWIX TERMINAL</div>
+        <div class="terminal-log" id="terminal-log" style="height:200px; text-align:left; font-family:var(--font-mono); font-size:9px; color:#0f0; margin-bottom:12px;"></div>
+        <div class="boost-overlay-percent" id="boost-pct" style="font-size:28px; margin:10px 0;">0%</div>
+        <button class="popup-close" style="background:#333;" onclick="this.closest('.popup-notification').remove()">ĐÓNG</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    simulateTerminal();
+  };
+  function simulateTerminal(){
+    const log = document.getElementById('terminal-log'), pct = document.getElementById('boost-pct');
+    const cmds = [
+      "> Khởi tạo  Engine v7...",
+      "> Đang nạp cấu hình... OK",
+      "> Kiểm tra toàn vẹn hệ thống... PASS",
+      "> Áp dụng bản vá độ nhạy...",
+      "> Tối ưu GPU buffers...",
+      "> Dọn dẹp RAM cache...",
+      "> Điều chỉnh độ trễ mạng...",
+      "> Kích hoạt chế độ hiệu suất...",
+      "> Render boost... SUCCESS"
+    ];
+    let i=0, progress=0;
+    if(log) log.innerHTML = '';
+    const interval = setInterval(()=>{
+      if(i<cmds.length && log){ log.innerHTML += cmds[i]+'<br>'; log.scrollTop=log.scrollHeight; i++; }
+      progress+=Math.random()*12+5; if(progress>100)progress=100;
+      if(pct) pct.textContent = Math.round(progress)+'%';
+      if(progress>=100 && i>=cmds.length){
+        clearInterval(interval);
+        setTimeout(()=>{
+          const overlay = document.querySelector('.popup-notification[style*="10001"]');
+          if(overlay) overlay.remove();
+          showPopup('⚡ BOOST HOÀN TẤT','Hệ thống đã được tối ưu thành công.');
+          addMiniLog('home', 'Boost hoàn tất.', 'success');
+        },800);
+      }
+    },300);
+  }
+
+  // ── POPUP ──
+  function showPopup(title, msg){
+    const overlay = document.createElement('div'); overlay.className = 'popup-notification';
+    overlay.innerHTML = `
+      <div class="popup-content">
+        <div class="popup-title">${title}</div>
+        <div class="popup-message">${msg}</div>
+        <button class="popup-close" onclick="this.closest('.popup-notification').remove()">ĐÃ HIỂU</button>
+      </div>`;
+    document.body.appendChild(overlay);
+  }
+
+  // ── UI HELPERS ──
+  function updateUI(){
+    const badge = document.getElementById('tier-badge');
+    if(isAdmin()){ badge.textContent='👑 ADMIN'; badge.className='tier-badge admin'; }
+    else if(isVIP()){ const d=getActiveKeyData(); badge.textContent='VIP '+d.type.toUpperCase(); badge.className='tier-badge vip'; }
+    else if(isFree()){ badge.textContent='FREE TRIAL'; badge.className='tier-badge free'; }
+    else { badge.textContent='MADE BY QuocBao '; badge.className='tier-badge'; }
+    loadSupportTools(); loadToggles();
+  }
+  function updateClock(){
+    const el = document.getElementById('live-clock'); if(!el) return;
+    el.textContent = new Date().toLocaleDateString('vi-VN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + ' ' + new Date().toLocaleTimeString('vi-VN');
+  }
+  window.autoActivateKey = async function(event){
+    if(event.key!=='Enter') return;
+    const key = event.target.value.trim().toUpperCase();
+    const snap = await db.ref('keys/'+key).get();
+    if(!snap.exists()){ showToast('❌ Key không tồn tại!'); return; }
+    const kData = snap.val();
+    if(kData.banned){ showPopup('🚫 KEY BỊ ĐÌNH CHỈ','Key của bạn đã vi phạm nguyên tắc.'); return; }
+    if(kData.used){ showToast('⚠️ Key đã được dùng rồi!'); return; }
+    await db.ref('keys/'+key).update({ used:true, usedAt:Date.now() });
+    setActiveKeyData({ key, expiresAt:Date.now()+kData.durationDays*86400000, type:kData.type });
+    updateUI(); showToast('✅ Key đã được kích hoạt!');
+    event.target.value='';
+  };
+  window.switchPage = function(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+    const page = document.getElementById('page-'+id); if(page) page.classList.add('active');
+    document.querySelectorAll(`[data-page="${id}"]`).forEach(b=>b.classList.add('active'));
+    if(id==='admin') updateAdminUI();
+    if(id==='vip') updateClock();
+  };
+  window.showToast = function(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); };
+  window.quickAction = function(t){ showToast(t+' ✅'); addMiniLog('home',`Quick action: ${t}`, 'info'); };
+  window.logoutVIP = function(){ clearActiveKeyData(); updateUI(); checkLoginStatus(); };
+
+  // ── ADMIN ──
+  function updateAdminUI(){
+    const content = document.getElementById('admin-content'), warn = document.getElementById('admin-guest-warning');
+    if(isAdmin()){
+      content.style.display='block'; warn.style.display='none'; buildCustomKeyList();
+      // Reset bộ đếm admin tab
+      localStorage.setItem('admin_tab_count', '0');
+    } else {
+      content.style.display='none'; warn.style.display='block';
+      let count = parseInt(localStorage.getItem('admin_tab_count')||'0') + 1;
+      localStorage.setItem('admin_tab_count', count);
+      if(count > 3){
+        clearActiveKeyData();
+        localStorage.setItem('admin_tab_count', '0');
+        showToast('❌ KEY ĐÃ BỊ RESET! Quá 3 lần truy cập trái phép!');
+        setTimeout(()=>{ checkLoginStatus(); switchPage('home'); }, 1500);
+      } else {
+        showToast(`⚠️ Cảnh báo lần ${count}/3! Không vào tab Admin!`);
+      }
+    }
+  }
+  window.dismissAdminWarning = function(){ switchPage('home'); };
+  window.createCustomKey = async function(){
+    const code = document.getElementById('newKeyCode').value.trim().toUpperCase();
+    const type = document.getElementById('newKeyType').value;
+    let dur = parseInt(document.getElementById('newKeyDuration').value)||1;
+    if(type==='perm') dur=9999;
+    const check = await db.ref('keys/'+code).get();
+    if(check.exists()) return showToast('⚠️ Key đã tồn tại!');
+    await db.ref('keys/'+code).set({ type, durationDays:dur, used:false, banned:false, createdAt:Date.now() });
+    showToast('✅ Đã tạo key trên server!');
+    buildCustomKeyList();
+  };
+  window.deleteCustomKey = async function(key){
+    await db.ref('keys/'+key).remove();
+    showToast('🗑️ Đã xóa key!'); buildCustomKeyList();
+  };
+  window.bandKey = async function(key){
+    await db.ref('keys/'+key).update({ banned:true });
+    showToast('🚫 Đã band key!'); buildCustomKeyList();
+  };
+  window.unbandKey = async function(key){
+    await db.ref('keys/'+key).update({ banned:false });
+    showToast('✅ Đã gỡ band!'); buildCustomKeyList();
+  };
+  async function buildCustomKeyList(){
+    const cList = document.getElementById('customKeyList'), bList = document.getElementById('bannedKeyList');
+    const snap = await db.ref('keys').get();
+    if(!snap.exists()){
+      if(cList) cList.innerHTML='<div style="padding:8px;color:var(--text3)">Chưa có key</div>';
+      if(bList) bList.innerHTML='<div style="padding:8px;color:var(--text3)">Không có</div>';
+      return;
+    }
+    const all = snap.val();
+    const active = Object.entries(all).filter(([k,v])=>!v.banned);
+    const banned = Object.entries(all).filter(([k,v])=>v.banned);
+    if(cList) cList.innerHTML = active.map(([k,v])=>`<div class="admin-list-item"><span>${k} (${v.type}, ${v.durationDays>=9999?'Vĩnh viễn':v.durationDays+' ngày'}) ${v.used?'🔴 Đã dùng':'🟢 Chưa dùng'}</span><div><button onclick="deleteCustomKey('${k}')">Xóa</button><button onclick="bandKey('${k}')">Band</button></div></div>`).join('')||'<div style="padding:8px;color:var(--text3)">Chưa có key</div>';
+    if(bList) bList.innerHTML = banned.map(([k,v])=>`<div class="admin-list-item"><span>${k}</span><button onclick="unbandKey('${k}')">Gỡ band</button></div>`).join('')||'<div style="padding:8px;color:var(--text3)">Không có</div>';
+  }
+
+  // ── PREVENT CONTEXT MENU ──
+  ['contextmenu','selectstart','dragstart','copy','cut'].forEach(ev=>document.addEventListener(ev, e=>e.preventDefault(), {passive:false}));
+
+  // ── BẢO VỆ NÂNG CAO ──
+
+  // LỚP 1 — Chặn DevTools mở rộng
+  setInterval(()=>{
+    const t = new Date(); debugger;
+    if(new Date()-t > 100){ document.body.innerHTML=''; window.location.reload(); }
+  },1000);
+
+  // LỚP 2 — Chặn F12 / Ctrl+Shift+I / Ctrl+U
+  document.addEventListener('keydown',e=>{
+    if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C','U'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toUpperCase()==='U')){
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+  });
+
+  // LỚP 3 — Tự hủy nếu kéo giãn DevTools
+  (function antiDevTools(){
+    const h = setInterval(()=>{
+      const w=window.outerWidth-window.innerWidth>160, hh=window.outerHeight-window.innerHeight>160;
+      if(w||hh){
+        clearInterval(h);
+        document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#f00;font-family:monospace;font-size:20px;">⛔ PHÁT HIỆN DEBUG</div>';
+        setTimeout(()=>window.location.href='https://zalo.me/0382935993',1500);
+      }
+    },500);
+  })();
+
+  // LỚP 4 — Chặn iframe nhúng
+  if(window.self!==window.top){ window.top.location=window.self.location; throw new Error('x'); }
+
+  // LỚP 5 — Watermark ẩn theo key
+  (function(){
+    const d=localStorage.getItem('zwix_active_key');
+    if(!d) return;
+    try{
+      const k=JSON.parse(d).key, wm=document.createElement('div');
+      wm.style.cssText='position:fixed;bottom:80px;right:10px;opacity:0.04;font-size:9px;color:#fff;font-family:monospace;z-index:9999;pointer-events:none;transform:rotate(-30deg);';
+      wm.textContent=k; document.body.appendChild(wm);
+    }catch(e){}
+  })();
+
+  // LỚP 6 — Chặn Tampermonkey / Greasemonkey
+  (function(){
+    const signs=['GM_setValue','GM_getValue','GM_xmlhttpRequest','unsafeWindow','_monkeyPatch'];
+    signs.forEach(s=>{ if(typeof window[s]!=='undefined'){ document.body.innerHTML=''; window.location.href='https://zalo.me/0382935993'; } });
+  })();
+
+  // LỚP 7 — Chặn extension inject code
+  (function(){
+    const obs=new MutationObserver(mutations=>{
+      mutations.forEach(m=>{
+        m.addedNodes.forEach(n=>{
+          if(n.src&&(n.src.includes('chrome-extension')||n.src.includes('moz-extension'))){
+            document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#f00;font-family:monospace;">⛔ EXTENSION BỊ PHÁT HIỆN</div>';
+            setTimeout(()=>window.location.reload(),1000);
+          }
+        });
+      });
+    });
+    obs.observe(document.body,{childList:true,subtree:true});
+  })();
+
+  // LỚP 8 — Chặn tool decode / beautify
+  (function(){
+    Function.prototype.toString=function(){ return 'function(){
+    [native code]
+}'; };
+    const _eval=window.eval;
+    window.eval=function(code){ if(code&&code.length>50){ document.body.innerHTML=''; throw new Error('x'); } return _eval(code); };
+  })();
+
+  // LỚP 9 — Blur khi alt-tab / mất focus
+  document.addEventListener('visibilitychange',()=>{ document.body.style.filter=document.hidden?'blur(20px)':'none'; });
+  window.addEventListener('blur',()=>{ document.body.style.filter='blur(20px)'; });
+  window.addEventListener('focus',()=>{ document.body.style.filter='none'; });
+
+  // LỚP 10 — Mã hóa localStorage
+  (function(){
+    const _set=Storage.prototype.setItem, _get=Storage.prototype.getItem, SK='ZW1X9K';
+    function xor(s,k){ return s.split('').map((c,i)=>String.fromCharCode(c.charCodeAt(0)^k.charCodeAt(i%k.length))).join(''); }
+    Storage.prototype.setItem=function(k,v){ try{ _set.call(this,btoa(xor(k,SK)),btoa(xor(String(v),SK))); }catch(e){ _set.call(this,k,v); } };
+    Storage.prototype.getItem=function(k){ try{ const r=_get.call(this,btoa(xor(k,SK))); return r?xor(atob(r),SK):null; }catch(e){ return _get.call(this,k); } };
+  })();
+
+  // LỚP 11 — Kiểm tra toàn vẹn script
+  (function(){
+    const count=document.querySelectorAll('script').length;
+    setInterval(()=>{ if(document.querySelectorAll('script').length!==count){ document.body.innerHTML=''; window.location.reload(); } },2000);
+  })();
+
+  // LỚP 12 — Copy clipboard giả
+  document.addEventListener('copy',e=>{ e.clipboardData.setData('text/plain','🚫 QuocBao PROTECTED'); e.preventDefault(); });
+
+  console.log('🔥QuocBao APP V7 — PROTECTED MAX');
+})();
+</script>
+</body>
+</html>
